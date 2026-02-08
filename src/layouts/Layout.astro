@@ -12,14 +12,40 @@ const { title } = Astro.props;
 <!doctype html>
 <html lang="es">
 	<head>
+	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="Raven Technologic - Desarrollo Web Full Stack de Alto Nivel" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/raven_logo.png" />
 		<meta name="generator" content={Astro.generator} />
+		
+		<!-- SEO -->
 		<title>{title}</title>
+		<meta name="description" content="Raven Technologic - Desarrollo Web Full Stack de Alto Nivel. Arquitectura de Software, Laravel, React y AWS Cloud Native." />
+		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={Astro.url} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content="Desarrollo Web Full Stack de Alto Nivel. Especialistas en Laravel, React y Arquitectura Cloud en AWS." />
+		<meta property="og:image" content={new URL('/og-image.png', Astro.site)} />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={Astro.url} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content="Desarrollo Web Full Stack de Alto Nivel. Especialistas en Laravel, React y Arquitectura Cloud en AWS." />
+		<meta property="twitter:image" content={new URL('/og-image.png', Astro.site)} />
+		<script is:inline>
+			// On page load or when changing themes, best to add inline in `head` to avoid FOUC
+			if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+				document.documentElement.classList.add('dark');
+			} else {
+				document.documentElement.classList.remove('dark');
+			}
+		</script>
 	</head>
-	<body class="bg-[#151515] text-white font-['Outfit'] antialiased">
+	<body class="bg-gray-50 text-gray-900 dark:bg-[#151515] dark:text-white font-['Outfit'] antialiased transition-colors duration-300">
 		<slot />
 	</body>
 </html>

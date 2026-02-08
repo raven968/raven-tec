@@ -1,7 +1,12 @@
 @import "tailwindcss";
 
+@variant dark (&:where(.dark, .dark *));
+
 @layer base {
-  html, body {
-    @apply bg-[#151515] text-white;
+  html {
+    scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+  }
+  body {
+    @apply bg-gray-50 text-gray-900 dark:bg-[#151515] dark:text-white transition-colors duration-300;
   }
 }
