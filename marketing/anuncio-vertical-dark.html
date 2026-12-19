@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Raven Technologic — Anuncio vertical oscuro 1080x1920</title>
+<style>
+  @font-face {
+    font-family: "Serif";
+    src: url("../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2") format("woff2");
+    font-weight: 200 900;
+  }
+  @font-face {
+    font-family: "Sans";
+    src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+  :root {
+    --paper: #1f1e1d; --surface: #2a2927; --ink: #f5f4ee;
+    --muted: #a8a69e; --line: #3a3936; --accent: #d97757;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; }
+  body {
+    background: radial-gradient(ellipse 900px 700px at 50% 330px, #2c2a28 0%, var(--paper) 70%);
+    color: var(--ink); font-family: "Sans", sans-serif;
+    -webkit-font-smoothing: antialiased; position: relative; overflow: hidden;
+  }
+  .serif { font-family: "Serif", serif; font-weight: 400; letter-spacing: -0.02em; }
+  .feather { position: absolute; filter: grayscale(1); opacity: 0.12; pointer-events: none; }
+
+  .wrap { position: relative; z-index: 1; height: 100%; padding: 90px 90px 90px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+  .logo { width: 370px; height: 370px; object-fit: contain; filter: drop-shadow(0 0 40px rgba(245,244,238,0.12)); }
+  .name { font-size: 70px; margin-top: 10px; }
+  .rule { width: 80px; height: 3px; background: var(--accent); margin-top: 44px; border-radius: 2px; }
+
+  h1 { font-size: 92px; line-height: 1.05; margin-top: 44px; }
+  .lead { font-size: 36px; line-height: 1.45; color: var(--muted); margin-top: 36px; max-width: 820px; }
+
+  .services { margin-top: 44px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 40px; text-align: left; }
+  .services div { display: flex; align-items: center; gap: 24px; }
+  .services div::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .services span { color: var(--accent); margin: 0 18px; }
+
+  .proof { margin-top: 44px; margin-bottom: 48px; }
+  .proof .label { font-size: 28px; color: var(--accent); font-weight: 500; }
+  .proof .title { font-size: 54px; margin-top: 8px; }
+
+  .cta {
+    margin-top: auto; width: 100%; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 40px; padding: 44px; display: flex; align-items: center; gap: 44px; text-align: left;
+  }
+  .qr { width: 240px; height: 240px; background: #fff; border-radius: 22px; padding: 20px; flex-shrink: 0; }
+  .qr img { width: 100%; height: 100%; display: block; }
+  .cta .ask { font-size: 54px; line-height: 1.05; }
+  .cta .url { font-size: 36px; font-weight: 600; margin-top: 22px; }
+  .cta .mail { font-size: 28px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+  <img class="feather" src="../public/raven_feather.png" style="top:80px;left:60px;width:150px;transform:rotate(25deg)" alt="" />
+  <img class="feather" src="../public/raven_feather.png" style="top:140px;right:70px;width:180px;transform:rotate(-30deg)" alt="" />
+  <img class="feather" src="../public/raven_feather.png" style="top:560px;left:-20px;width:100px;transform:rotate(60deg)" alt="" />
+  <img class="feather" src="../public/raven_feather.png" style="top:620px;right:-10px;width:110px;transform:rotate(-70deg)" alt="" />
+  <img class="feather" src="../public/raven_feather.png" style="top:1150px;left:-30px;width:120px;transform:rotate(15deg)" alt="" />
+  <img class="feather" src="../public/raven_feather.png" style="top:1260px;right:-20px;width:100px;transform:rotate(110deg)" alt="" />
+  <img class="feather" src="../public/raven_feather.png" style="top:40px;left:480px;width:60px;transform:rotate(80deg)" alt="" />
+
+  <div class="wrap">
+    <img class="logo" src="../public/raven_logo.png" alt="Raven Technologic" />
+    <p class="name serif">Raven Technologic</p>
+    <div class="rule"></div>
+
+    <h1 class="serif">Software sólido, diseñado para crecer con tu negocio.</h1>
+    <p class="lead">Tecnología hecha a la medida de tu empresa, lista para escalar.</p>
+
+    <div class="services">
+      <div>Páginas web profesionales</div>
+      <div>Sistemas y plataformas a la medida</div>
+      <div>Arquitectura en la Nube</div>
+    </div>
+
+    <div class="proof">
+      <p class="label">Creadores de</p>
+      <p class="title serif">UbicaNegocios.com</p>
+    </div>
+
+    <div class="cta">
+      <div class="qr"><img src="qr.svg" alt="QR raventechnologic.com" /></div>
+      <div>
+        <p class="ask serif">¿Construimos algo juntos?</p>
+        <p class="url">raventechnologic.com</p>
+        <p class="mail">contact@raventechnologic.com</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
