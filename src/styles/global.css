@@ -2,11 +2,69 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+/* Warm, editorial palette — switches with .dark */
+:root {
+  --paper: #faf9f5;
+  --surface: #f0eee6;
+  --ink: #141413;
+  --muted: #5e5d59;
+  --line: #e3e0d6;
+  --accent: #c96442;
+}
+.dark {
+  --paper: #1f1e1d;
+  --surface: #2a2927;
+  --ink: #f5f4ee;
+  --muted: #a8a69e;
+  --line: #3a3936;
+  --accent: #d97757;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+}
+
 @layer base {
   html {
-    scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
-  body {
-    @apply bg-gray-50 text-gray-900 dark:bg-[#151515] dark:text-white transition-colors duration-300;
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
   }
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-6 py-3 text-sm font-medium text-paper transition-opacity hover:opacity-85;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line px-6 py-3 text-sm font-medium text-ink transition-colors hover:bg-surface;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
 }

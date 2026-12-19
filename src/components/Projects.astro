@@ -1,0 +1,78 @@
+---
+const features = [
+    'Búsqueda por ciudad, sector y categoría',
+    'Contacto directo por WhatsApp o llamada',
+    'Fichas con fotos, ubicación y horario',
+    'Planes de suscripción para negocios',
+];
+const tech = ['Laravel', 'React', 'AWS S3', 'Tailwind CSS'];
+---
+
+<section id="proyectos" class="py-28 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="reveal mb-14 max-w-2xl">
+            <p class="text-sm text-accent font-medium mb-3">Proyectos</p>
+            <h2 class="text-4xl md:text-5xl text-ink">Trabajo en producción</h2>
+            <p class="mt-5 text-lg text-muted leading-relaxed">Productos reales, construidos de punta a punta: desde la arquitectura hasta el despliegue.</p>
+        </div>
+
+        <article class="reveal grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <!-- Preview -->
+            <a href="https://ubicanegocios.com" target="_blank" rel="noopener" aria-label="Abrir ubicanegocios.com"
+               class="group block rounded-2xl bg-surface p-6 md:p-10 transition-colors">
+                <div class="rounded-xl overflow-hidden border border-line shadow-[0_20px_50px_-20px_rgba(20,20,19,0.25)] transition-transform duration-500 group-hover:-translate-y-1">
+                    <div class="flex items-center gap-1.5 px-4 py-3 bg-[#ebe9e1] dark:bg-[#33322f]">
+                        <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                        <span class="ml-3 flex-1 text-[11px] text-black/50 dark:text-white/50 bg-black/5 dark:bg-white/10 rounded px-3 py-1 truncate">ubicanegocios.com</span>
+                    </div>
+                    <div class="bg-white text-[#141413] p-6">
+                        <p class="text-[10px] text-[#5e5d59] mb-2">Delicias · Chihuahua</p>
+                        <p class="text-lg font-semibold leading-tight mb-1">Encuentra negocios y servicios en tu ciudad</p>
+                        <p class="text-xs text-[#5e5d59] mb-4">Contacta directo por WhatsApp o teléfono. Sin intermediarios.</p>
+                        <div class="flex gap-2 mb-5">
+                            <div class="flex-1 h-8 rounded-md border border-[#e3e0d6] text-[11px] text-[#9a988f] flex items-center px-3">¿Qué buscas?</div>
+                            <div class="w-20 h-8 rounded-md bg-[#141413] text-white text-[11px] flex items-center justify-center">Buscar</div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            {['Restaurantes', 'Salud', 'Servicios'].map((c) => (
+                                <div class="rounded-md border border-[#efede6] p-2">
+                                    <div class="h-10 rounded bg-[#f0eee6] mb-2"></div>
+                                    <p class="text-[10px] font-medium">{c}</p>
+                                    <p class="text-[9px] text-[#2f8f5b] mt-1">WhatsApp</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Info -->
+            <div>
+                <p class="text-sm text-muted mb-3">Directorio de negocios locales</p>
+                <h3 class="text-3xl md:text-4xl text-ink mb-5">UbicaNegocios</h3>
+                <p class="text-muted leading-relaxed mb-7">
+                    Directorio para Delicias, Meoqui, Camargo, Jiménez, Parral y otras ciudades de Chihuahua. Conecta a clientes con comercios locales —incluidos los que venden desde casa— sin cobrar comisión por venta.
+                </p>
+                <ul class="space-y-3 mb-8">
+                    {features.map((f) => (
+                        <li class="flex gap-3 text-[15px] text-ink/85">
+                            <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            {f}
+                        </li>
+                    ))}
+                </ul>
+                <div class="flex gap-10 mb-8 border-t border-line pt-6">
+                    <div><p class="font-serif text-4xl text-ink">9</p><p class="text-sm text-muted">ciudades</p></div>
+                    <div><p class="font-serif text-4xl text-ink">16</p><p class="text-sm text-muted">categorías</p></div>
+                </div>
+                <p class="text-sm text-muted mb-8">{tech.join(' · ')}</p>
+                <a href="https://ubicanegocios.com" target="_blank" rel="noopener" class="btn-secondary">
+                    Visitar ubicanegocios.com
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                </a>
+            </div>
+        </article>
+    </div>
+</section>

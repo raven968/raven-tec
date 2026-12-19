@@ -1,61 +1,61 @@
 ---
+// Each feather: position, size, base rotation, float duration and delay
+const feathers = [
+    { top: '14%', left: '6%',  size: 90,  rot: 18,   dur: 14, delay: 0 },
+    { top: '62%', left: '3%',  size: 60,  rot: -30,  dur: 18, delay: -6 },
+    { top: '8%',  left: '48%', size: 54,  rot: 70,   dur: 16, delay: -3 },
+    { top: '18%', left: '72%', size: 130, rot: -20,  dur: 20, delay: -9 },
+    { top: '48%', left: '86%', size: 76,  rot: 40,   dur: 15, delay: -2 },
+    { top: '58%', left: '62%', size: 104, rot: -55,  dur: 22, delay: -12 },
+    { top: '78%', left: '40%', size: 50,  rot: 110,  dur: 17, delay: -5 },
+    { top: '80%', left: '80%', size: 64,  rot: 15,   dur: 19, delay: -8 },
+    { top: '36%', left: '58%', size: 40,  rot: -80,  dur: 13, delay: -4 },
+];
 ---
 
-<section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-    <!-- Geometric Background Elements -->
-    <div class="absolute inset-0 z-0 opacity-20 pointer-events-none">
-        <!-- Falling Feather 1 (Top Left) -->
-        <img src="/raven_feather.png" class="absolute top-24 left-[15%] w-32 h-32 rotate-12 opacity-30 invert dark:invert-0 grayscale brightness-150" alt="" />
-        <!-- Falling Feather 2 (Middle Right) -->
-        <img src="/raven_feather.png" class="absolute top-1/3 right-[20%] w-24 h-24 -rotate-45 opacity-20 invert dark:invert-0 grayscale brightness-150" alt="" />
-        <!-- Falling Feather 3 (Bottom Left) -->
-        <img src="/raven_feather.png" class="absolute bottom-32 left-[25%] w-28 h-28 rotate-[100deg] opacity-15 invert dark:invert-0 grayscale brightness-150" alt="" />
-        
-         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-gray-200 dark:border-white/5 rounded-full"></div>
+<section class="min-h-[92vh] flex items-center relative overflow-hidden pt-24 pb-16">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        {feathers.map((f) => (
+            <img
+                src="/raven_feather.png"
+                alt=""
+                class="feather absolute invert dark:invert-0 grayscale opacity-[0.13] dark:opacity-[0.10]"
+                style={`top:${f.top};left:${f.left};width:${f.size}px;--rot:${f.rot}deg;animation-duration:${f.dur}s;animation-delay:${f.delay}s;`}
+            />
+        ))}
     </div>
 
-    <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
-        <div class="mb-10 flex justify-center">
-            <div class="relative w-40 h-40">
-                <div class="absolute inset-0 bg-gray-100/50 dark:bg-white/5 rotate-45 backdrop-blur-sm"></div>
-                <!-- Light Mode Raven -->
-                <img src="/raven_logo_dark.png" alt="Raven" class="absolute inset-0 w-full h-full object-contain p-4 drop-shadow-[0_0_15px_rgba(0,0,0,0.1)] animate-pulse-slow dark:hidden" />
-                <!-- Dark Mode Raven -->
-                <img src="/raven_logo.png" alt="Raven" class="absolute inset-0 w-full h-full object-contain p-4 drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] animate-pulse-slow hidden dark:block" />
-            </div>
-        </div>
-        
-        <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
-            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-500 dark:from-white dark:via-white dark:to-white/50">RAVEN</span>
-            <span class="block text-2xl md:text-3xl font-light tracking-[0.5em] mt-2 text-gray-600 dark:text-white/80">TECHNOLOGIC</span>
+    <div class="max-w-6xl mx-auto px-6 relative z-10 w-full">
+        <h1 class="text-5xl md:text-7xl leading-[1.05] text-ink max-w-4xl">
+            Software sólido, diseñado para crecer con tu negocio.
         </h1>
-        
-        <p class="text-gray-600 dark:text-white/60 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
-            Arquitectura de Software & Desarrollo Full Stack.
-            <br />
-            Construyendo el futuro digital con precisión y elegancia.
+
+        <p class="mt-8 text-lg md:text-xl text-muted max-w-2xl leading-relaxed">
+            En Raven Technologic diseñamos y construimos plataformas web, sistemas SaaS y arquitecturas en la nube, con atención al detalle en cada capa.
         </p>
 
-        <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
-            <a href="#experience" class="px-8 py-3 bg-black text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200 transition-colors uppercase tracking-wide text-sm font-semibold">
-                Ver Proyectos
-            </a>
-            <a href="#contact" class="px-8 py-3 border border-gray-300 hover:border-black dark:border-white/30 dark:hover:border-white transition-colors uppercase tracking-wide text-sm hover:bg-gray-100 dark:hover:bg-white/5 text-gray-900 dark:text-white">
-                Contactar Ahora
-            </a>
+        <div class="mt-10 flex flex-col sm:flex-row gap-3">
+            <a href="#proyectos" class="btn-primary">Ver proyectos</a>
+            <a href="#contacto" class="btn-secondary">Hablemos</a>
         </div>
-    </div>
-    
-    <!-- Scroll indicator -->
-    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
-        <svg class="w-6 h-6 text-gray-400 dark:text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-        </svg>
     </div>
 </section>
 
 <style>
-    .animate-pulse-slow {
-        animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    .feather {
+        transform: rotate(var(--rot));
+        animation-name: drift;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+    }
+    @keyframes drift {
+        0%   { transform: translate(0, 0) rotate(var(--rot)); }
+        25%  { transform: translate(10px, -16px) rotate(calc(var(--rot) + 6deg)); }
+        50%  { transform: translate(-6px, -28px) rotate(calc(var(--rot) - 4deg)); }
+        75%  { transform: translate(-12px, -12px) rotate(calc(var(--rot) + 3deg)); }
+        100% { transform: translate(0, 0) rotate(var(--rot)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .feather { animation: none; }
     }
 </style>
