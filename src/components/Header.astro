@@ -1,20 +1,27 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+
+const links = [
+    { href: '#adn', label: 'Nosotros' },
+    { href: '#servicios', label: 'Servicios' },
+    { href: '#proyectos', label: 'Proyectos' },
+];
 ---
 
-<header class="fixed w-full top-0 z-50 bg-white/80 dark:bg-[#151515]/80 backdrop-blur-sm border-b border-gray-200 dark:border-white/10 transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        <a href="/" class="flex items-center gap-3 group">
-            <img src="/raven_logo_dark.png" alt="Raven Logo" class="w-10 h-10 dark:hidden group-hover:drop-shadow-[0_0_8px_rgba(0,0,0,0.2)] transition-all duration-300" />
-            <img src="/raven_logo.png" alt="Raven Logo" class="hidden dark:block w-10 h-10 group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)] transition-all duration-300" />
-            <span class="text-xl font-bold tracking-wider uppercase text-gray-900 dark:text-white">Raven Tec</span>
+<header class="fixed w-full top-0 z-50 bg-paper/85 backdrop-blur-md border-b border-line transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-6 h-18 py-4 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2.5">
+            <img src="/raven_logo_dark.png" alt="Raven Technologic" class="w-8 h-8 dark:hidden" />
+            <img src="/raven_logo.png" alt="Raven Technologic" class="hidden dark:block w-8 h-8" />
+            <span class="font-serif text-xl text-ink">Raven Technologic</span>
         </a>
-        
-        <div class="flex items-center gap-8">
+
+        <div class="flex items-center gap-4">
             <nav class="hidden md:flex items-center gap-8">
-                <a href="#adn" class="text-gray-600 dark:text-white/70 hover:text-black dark:hover:text-white transition-colors duration-300 text-sm tracking-wide uppercase">ADN</a>
-                <a href="#experience" class="text-gray-600 dark:text-white/70 hover:text-black dark:hover:text-white transition-colors duration-300 text-sm tracking-wide uppercase">Experiencia</a>
-                <a href="#contact" class="px-5 py-2 border border-gray-300 dark:border-white/20 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300 text-sm tracking-wide uppercase text-gray-900 dark:text-white">Contactar</a>
+                {links.map((l) => (
+                    <a href={l.href} class="text-sm text-muted hover:text-ink transition-colors">{l.label}</a>
+                ))}
+                <a href="#contacto" class="btn-primary !py-2 !px-4">Contactar</a>
             </nav>
             <ThemeToggle />
         </div>
